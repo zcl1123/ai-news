@@ -1,0 +1,27 @@
+{
+  "name": "AI 新闻聚合 - 人工智能资讯",
+  "short_name": "AI 新闻",
+  "description": "聚合中文 AI 新闻，随时随地了解人工智能最新动态",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f0f1a",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["news", "technology"],
+  "lang": "zh-CN",
+  "dir": "ltr"
+}

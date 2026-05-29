@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+    <linearGradient id="brainGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="nodeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="32" fill="url(#bg)"/>
+  <!-- Brain shape -->
+  <g transform="translate(96,80)" stroke="url(#brainGrad)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left hemisphere -->
+    <path d="M-5,-30 Q-40,-35 -45,-10 Q-50,15 -30,25 Q-10,35 0,30" opacity="0.9"/>
+    <path d="M-8,-20 Q-32,-22 -35,-5 Q-38,12 -22,20 Q-8,28 0,24" opacity="0.7"/>
+    <path d="M-10,-10 Q-25,-10 -28,0 Q-30,10 -18,15 Q-6,20 0,17" opacity="0.5"/>
+    <!-- Right hemisphere -->
+    <path d="M5,-30 Q40,-35 45,-10 Q50,15 30,25 Q10,35 0,30" opacity="0.9"/>
+    <path d="M8,-20 Q32,-22 35,-5 Q38,12 22,20 Q8,28 0,24" opacity="0.7"/>
+    <path d="M10,-10 Q25,-10 28,0 Q30,10 18,15 Q6,20 0,17" opacity="0.5"/>
+    <!-- Center line -->
+    <line x1="0" y1="-35" x2="0" y2="32" stroke-width="2" opacity="0.4"/>
+    <!-- Central sulcus -->
+    <path d="M-3,-5 Q0,8 3,15" stroke-width="2.5" opacity="0.6"/>
+  </g>
+  <!-- Neural network nodes -->
+  <g fill="url(#nodeGrad)">
+    <circle cx="96" cy="36" r="4" opacity="0.9"/>
+    <circle cx="78" cy="48" r="3.5" opacity="0.8"/>
+    <circle cx="114" cy="48" r="3.5" opacity="0.8"/>
+    <circle cx="68" cy="64" r="3" opacity="0.7"/>
+    <circle cx="124" cy="64" r="3" opacity="0.7"/>
+    <circle cx="82" cy="82" r="2.5" opacity="0.6"/>
+    <circle cx="110" cy="82" r="2.5" opacity="0.6"/>
+    <circle cx="96" cy="92" r="2.5" opacity="0.6"/>
+    <circle cx="60" cy="80" r="2.5" opacity="0.5"/>
+    <circle cx="132" cy="80" r="2.5" opacity="0.5"/>
+    <circle cx="54" cy="100" r="2" opacity="0.4"/>
+    <circle cx="138" cy="100" r="2" opacity="0.4"/>
+    <circle cx="68" cy="108" r="2" opacity="0.4"/>
+    <circle cx="124" cy="108" r="2" opacity="0.4"/>
+  </g>
+  <!-- Connecting lines -->
+  <g stroke="#6366f1" stroke-width="0.8" opacity="0.3">
+    <line x1="96" y1="36" x2="78" y2="48"/>
+    <line x1="96" y1="36" x2="114" y2="48"/>
+    <line x1="78" y1="48" x2="68" y2="64"/>
+    <line x1="78" y1="48" x2="82" y2="82"/>
+    <line x1="114" y1="48" x2="124" y2="64"/>
+    <line x1="114" y1="48" x2="110" y2="82"/>
+    <line x1="68" y1="64" x2="60" y2="80"/>
+    <line x1="68" y1="64" x2="82" y2="82"/>
+    <line x1="124" y1="64" x2="132" y2="80"/>
+    <line x1="124" y1="64" x2="110" y2="82"/>
+    <line x1="60" y1="80" x2="54" y2="100"/>
+    <line x1="60" y1="80" x2="68" y2="108"/>
+    <line x1="82" y1="82" x2="68" y2="108"/>
+    <line x1="82" y1="82" x2="96" y2="92"/>
+    <line x1="110" y1="82" x2="96" y2="92"/>
+    <line x1="110" y1="82" x2="124" y2="108"/>
+    <line x1="132" y1="80" x2="138" y2="100"/>
+    <line x1="132" y1="80" x2="124" y2="108"/>
+    <line x1="54" y1="100" x2="68" y2="108"/>
+    <line x1="138" y1="100" x2="124" y2="108"/>
+  </g>
+  <!-- "AI" text -->
+  <text x="96" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="url(#nodeGrad)" letter-spacing="4">AI</text>
+</svg>

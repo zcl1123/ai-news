@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<meta name="description" content="AI 新闻聚合 - 全球人工智能资讯中文阅读平台">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI 新闻">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+<title>AI 新闻聚合</title>
+<style>
+/* ========== CSS Variables ========== */
+:root {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #16162a;
+  --bg-card: #1a1a34;
+  --bg-card-hover: #1f1f3f;
+  --bg-input: #12122a;
+  --border: #252545;
+  --border-active: #7c3aed;
+  --text-primary: #e8e8f0;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent: #7c3aed;
+  --accent-light: #a78bfa;
+  --accent-glow: rgba(124, 58, 237, 0.3);
+  --blue: #6366f1;
+  --cyan: #06b6d4;
+  --green: #10b981;
+  --red: #ef4444;
+  --orange: #f59e0b;
+  --category-research: #a78bfa;
+  --category-industry: #38bdf8;
+  --category-products: #34d399;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px var(--accent-glow);
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== Reset & Base ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ========== Animated Background ========== */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(124, 58, 237, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(99, 102, 241, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: bgFloat 20s ease-in-out infinite;
+}
+
+@keyframes bgFloat {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1%, -1%); }
+  50% { transform: translate(0, -2%); }
+  75% { transform: translate(-1%, -1%); }
+}
+
+/* ========== App Shell ========== */
+.app-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ========== Header ========== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 15, 26, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.header-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.header-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-light), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.5px;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.status-dot.error { background: var(--red); }
+.status-dot.loading { background: var(--orange); }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* ========== Search Bar ========== */
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 400px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-input::placeholder { color: var(--text-muted); }
+.search-input:focus {
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  font-size: 0.9rem;
+}
+
+.search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  border-radius: 50%;
+  display: none;
+  transition: var(--transition);
+}
+.search-clear.visible { display: block; }
+.search-clear:hover { color: var(--text-primary); background: var(--border); }
+
+/* ========== Category Tabs ========== */
+.category-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 16px 0 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar { display: none; }
+
+.cat-tab {
+  padding: 8px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+  user-select: none;
+}
+
+.cat-tab:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.cat-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+}
+
+.cat-count {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  background: rgba(255,255,255,0.15);
+}
+
+/* ========== Stats Bar ========== */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.refresh-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+
+.refresh-btn:active { transform: scale(0.96); }
+
+.refresh-btn.spinning .refresh-icon {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========== News Grid ========== */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  padding: 8px 0 24px;
+}
+
+/* ========== News Card ========== */
+.news-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: cardIn 0.4s ease-out backwards;
+  will-change: transform;
+}
+
+.news-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--accent-glow);
+  background: var(--bg-card-hover);
+}
+
+.news-card:active { transform: scale(0.985); }
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card Image */
+.card-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.news-card:hover .card-image {
+  transform: scale(1.05);
+}
+
+.card-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.card-image-placeholder svg {
+  opacity: 0.7;
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* Hide placeholder when image is loaded successfully */
+.card-image-placeholder.img-loaded {
+  display: none;
+}
+
+/* When the image itself has an error, show the placeholder */
+.card-image-wrap img.card-image {
+  position: relative;
+  z-index: 1;
+}
+
+/* Card Badge */
+.card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.badge-research {
+  background: rgba(167, 139, 250, 0.25);
+  color: var(--category-research);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+.badge-industry {
+  background: rgba(56, 189, 248, 0.25);
+  color: var(--category-industry);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.badge-products {
+  background: rgba(52, 211, 153, 0.25);
+  color: var(--category-products);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+/* Card Body */
+.card-body {
+  padding: 14px 16px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-source {
+  font-size: 0.72rem;
+  color: var(--accent-light);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-source::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-primary);
+}
+
+.card-summary {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.original-title {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ========== Pull to Refresh ========== */
+.pull-indicator {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100%);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+
+.pull-indicator.pulling {
+  transform: translateX(-50%) translateY(0);
+}
+
+.pull-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: none;
+}
+
+.pull-indicator.refreshing .pull-spinner {
+  display: block;
+}
+
+/* ========== Loading Skeleton ========== */
+.skeleton {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.skeleton-image {
+  height: 180px;
+  background: linear-gradient(90deg, var(--bg-card) 0%, var(--bg-card-hover) 50%, var(--bg-card) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--bg-card) 0%, var(--bg-card-hover) 50%, var(--bg-card) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-line.short { width: 40%; }
+.skeleton-line.medium { width: 70%; }
+.skeleton-line.long { width: 100%; }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ========== Empty State ========== */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--text-muted);
+}
+
+.empty-state-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state-title {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.empty-state-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* ========== Error State ========== */
+.error-banner {
+  display: none;
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: var(--radius);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--red);
+  font-size: 0.85rem;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.error-banner.visible { display: block; }
+
+/* ========== Install Prompt ========== */
+.install-banner {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  padding: 12px 20px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--accent);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  animation: slideUp 0.4s ease;
+}
+
+.install-banner.visible { display: flex; align-items: center; gap: 12px; }
+
+@keyframes slideUp {
+  from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+  to { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+
+.install-text {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.install-btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 18px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.install-btn:hover { background: #6d28d9; }
+.install-btn:active { transform: scale(0.95); }
+
+.install-dismiss {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 4px;
+}
+
+/* ========== Footer ========== */
+.app-footer {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.app-footer a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+/* ========== Offline Banner ========== */
+.offline-banner {
+  display: none;
+  padding: 8px 16px;
+  text-align: center;
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--orange);
+  font-size: 0.8rem;
+}
+
+.offline-banner.visible { display: block; }
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .header-brand {
+    justify-content: center;
+  }
+
+  .search-wrap {
+    max-width: 100%;
+  }
+
+  .header-status {
+    justify-content: center;
+  }
+
+  .card-image-wrap {
+    height: 160px;
+  }
+
+  .card-title {
+    font-size: 0.95rem;
+  }
+
+  .stats-bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
+
+@media (min-width: 1400px) {
+  .news-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ========== Utility ========== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- Pull to Refresh Indicator -->
+<div class="pull-indicator" id="pullIndicator">
+  <span class="pull-spinner"></span>
+  <span id="pullText">下拉刷新</span>
+</div>
+
+<!-- Offline Banner -->
+<div class="offline-banner" id="offlineBanner">离线模式 - 显示缓存内容</div>
+
+<!-- Error Banner -->
+<div class="error-banner" id="errorBanner"></div>
+
+<!-- App Container -->
+<div class="app-container">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="header-brand" href="." aria-label="AI 新闻首页">
+        <svg class="header-logo" viewBox="0 0 192 192" width="36" height="36">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect width="192" height="192" rx="32" fill="#1a1a2e"/>
+          <g transform="translate(96,80)" stroke="url(#logoGrad)" stroke-width="3.5" fill="none" stroke-linecap="round">
+            <path d="M-5,-30 Q-40,-35 -45,-10 Q-50,15 -30,25 Q-10,35 0,30"/>
+            <path d="M-8,-20 Q-32,-22 -35,-5 Q-38,12 -22,20"/>
+            <path d="M5,-30 Q40,-35 45,-10 Q50,15 30,25 Q10,35 0,30"/>
+            <path d="M8,-20 Q32,-22 35,-5 Q38,12 22,20"/>
+            <line x1="0" y1="-35" x2="0" y2="32" stroke-width="2"/>
+          </g>
+          <circle cx="96" cy="35" r="4" fill="url(#logoGrad)"/>
+          <circle cx="78" cy="48" r="3.5" fill="url(#logoGrad)"/>
+          <circle cx="114" cy="48" r="3.5" fill="url(#logoGrad)"/>
+          <text x="96" y="160" text-anchor="middle" font-family="system-ui" font-size="28" font-weight="800" fill="url(#logoGrad)" letter-spacing="4">AI</text>
+        </svg>
+        <span class="header-title">AI 新闻聚合</span>
+      </a>
+
+      <div class="search-wrap">
+        <span class="search-icon">&#x1F50D;</span>
+        <input type="search" class="search-input" id="searchInput" placeholder="搜索 AI 新闻..." autocomplete="off">
+        <button class="search-clear" id="searchClear" aria-label="清除搜索">&#x2715;</button>
+      </div>
+
+      <div class="header-status">
+        <span class="status-dot loading" id="statusDot"></span>
+        <span id="statusText">加载中...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Tabs -->
+  <nav class="category-tabs" id="categoryTabs" aria-label="新闻分类">
+    <button class="cat-tab active" data-category="all">全部 <span class="cat-count" id="countAll">0</span></button>
+    <button class="cat-tab" data-category="research">研究进展 <span class="cat-count" id="countResearch">0</span></button>
+    <button class="cat-tab" data-category="industry">行业动态 <span class="cat-count" id="countIndustry">0</span></button>
+    <button class="cat-tab" data-category="products">产品发布 <span class="cat-count" id="countProducts">0</span></button>
+  </nav>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <span id="statsInfo">正在获取最新资讯...</span>
+    <button class="refresh-btn" id="refreshBtn" aria-label="刷新新闻">
+      <span class="refresh-icon">&#x21BB;</span> 刷新
+    </button>
+  </div>
+
+  <!-- News Grid -->
+  <main class="news-grid" id="newsGrid" aria-live="polite">
+    <!-- Skeleton loading -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>AI 新闻聚合 &copy; 2026 &middot; 数据来源：机器之心, 量子位, 36氪, 虎嗅, 雷锋网, 少数派, InfoQ, 钛媒体</p>
+    <p style="margin-top:4px;font-size:0.7rem;">非 AI 专属源已启用关键词过滤，仅展示人工智能相关新闻</p>
+  </footer>
+</div>
+
+<!-- Install Banner -->
+<div class="install-banner" id="installBanner">
+  <span class="install-text">添加到主屏幕，随时阅读 AI 新闻</span>
+  <button class="install-btn" id="installBtn">安装</button>
+  <button class="install-dismiss" id="installDismiss" aria-label="关闭">&#x2715;</button>
+</div>
+
+<script>
+/**
+ * AI News Aggregator PWA
+ * Single-page app that fetches Chinese AI news from RSS feeds
+ * and caches for offline use. Loads data.json for instant startup.
+ */
+(function () {
+  'use strict';
+
+  // ========== Configuration ==========
+  const CONFIG = {
+    cacheKey: 'ai_news_cache',
+    cacheVersionKey: 'ai_news_version',
+    cacheVersion: 6,
+    cacheMaxAge: 3 * 60 * 60 * 1000, // 3 hours
+    refreshCooldown: 30 * 1000,      // 30 seconds between manual refreshes
+    fetchDelay: 600,                  // 600ms between RSS fetches
+
+    rssFeeds: [
+      { url: 'https://www.jiqizhixin.com/rss', source: '机器之心', strictFilter: false },
+      { url: 'https://www.qbitai.com/feed', source: '量子位', strictFilter: false },
+      { url: 'https://36kr.com/feed', source: '36氪', strictFilter: true },
+      { url: 'https://www.huxiu.com/rss/0.xml', source: '虎嗅', strictFilter: true },
+      { url: 'https://www.leiphone.com/feed/', source: '雷锋网', strictFilter: true },
+      { url: 'https://sspai.com/feed', source: '少数派', strictFilter: true },
+      { url: 'https://www.infoq.cn/feed', source: 'InfoQ', strictFilter: true },
+      { url: 'https://www.tmtpost.com/rss.xml', source: '钛媒体', strictFilter: true }
+    ],
+
+    rss2jsonBase: 'https://api.rss2json.com/v1/api.json'
+  };
+
+  // ========== AI Keywords for content filtering ==========
+  const AI_KEYWORDS = [
+    'ai', '人工智能', 'a.i.',
+    '大模型', '大语言模型', '语言模型', 'llm',
+    'gpt', 'chatgpt', 'claude', 'gemini', 'deepseek', '深度求索',
+    '通义千问', '文心一言', 'kimi', '月之暗面', '智谱', 'chatglm',
+    '百川', '零一万物', 'llama', 'mistral', 'midjourney',
+    'stable diffusion', 'dall-e', 'dalle', 'sora', 'openai', 'anthropic',
+    'deepmind', '英伟达', 'nvidia', 'hugging face', 'huggingface',
+    '深度学习', '机器学习', '神经网络', 'transformer', 'diffusion',
+    '训练', '推理', '微调', '预训练', '算力', 'gpu', 'ai芯片',
+    '多模态', 'token', '上下文窗口', '长文本',
+    'agent', '智能体', 'aigc', '生成式', '生成式ai', 'prompt', '提示词',
+    'copilot', 'ai编程', 'ai搜索', 'ai手机', 'ai pc', 'aipc',
+    '自动驾驶', '具身智能', '人形机器人', 'ai眼镜', 'ai耳机',
+    '强化学习', 'rlhf', '对齐', 'rag', '向量数据库',
+    'embedding', '自然语言处理', 'nlp', '计算机视觉',
+    'sft', 'dpo', 'moe', '知识蒸馏',
+    '文生图', '文生视频', '视频生成', '代码生成', '开源模型',
+    'ai融资', 'ai创业', 'ai公司', 'ai算力',
+    '幻觉', '涌现', 'agi', '超级智能',
+    'alphafold', '蛋白质预测', 'ai for science', 'ai4s',
+    '语音识别', '语音合成', 'tts', '机器翻译',
+    '图像生成', '图像识别', '目标检测', '语义分割',
+    '注意力机制', '自注意力',
+    '卷积神经网络', 'cnn', '循环神经网络', 'rnn',
+    '生成对抗网络', 'gan', '变分自编码器', 'vae',
+    'langchain', 'llamaindex', 'autogpt',
+    'cursor', 'windsurf', 'devin', 'ai程序员',
+    '字节', '豆包', '可灵',
+    '百度', '文心', '阿里', '腾讯', '华为', '盘古', '讯飞', '星火',
+    '机器人', '算法', '模型'
+  ];
+
+  // ========== DOM References ==========
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => document.querySelectorAll(sel);
+
+  const newsGrid = $('#newsGrid');
+  const searchInput = $('#searchInput');
+  const searchClear = $('#searchClear');
+  const categoryTabs = $('#categoryTabs');
+  const refreshBtn = $('#refreshBtn');
+  const errorBanner = $('#errorBanner');
+  const offlineBanner = $('#offlineBanner');
+  const statusDot = $('#statusDot');
+  const statusText = $('#statusText');
+  const statsInfo = $('#statsInfo');
+  const pullIndicator = $('#pullIndicator');
+  const pullText = $('#pullText');
+  const installBanner = $('#installBanner');
+  const installBtn = $('#installBtn');
+  const installDismiss = $('#installDismiss');
+
+  // ========== State ==========
+  let state = {
+    allItems: [],
+    filteredItems: [],
+    activeCategory: 'all',
+    searchQuery: '',
+    isLoading: false,
+    isOnline: navigator.onLine,
+    lastRefresh: 0,
+    deferredPrompt: null
+  };
+
+  // ========== Utilities ==========
+
+  /** Generate a simple hash ID from a string */
+  function hashId(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      const chr = str.charCodeAt(i);
+      hash = ((hash << 5) - hash) + chr;
+      hash |= 0;
+    }
+    return 'n' + Math.abs(hash).toString(36);
+  }
+
+  /** Format relative time in Chinese */
+  function timeAgo(dateStr) {
+    const now = new Date();
+    const date = new Date(dateStr);
+    if (isNaN(date.getTime())) return '';
+    const diff = now - date;
+    const mins = Math.floor(diff / 60000);
+    const hours = Math.floor(diff / 3600000);
+    const days = Math.floor(diff / 86400000);
+
+    if (mins < 1) return '刚刚';
+    if (mins < 60) return mins + '分钟前';
+    if (hours < 24) return hours + '小时前';
+    if (days === 1) return '昨天';
+    if (days < 7) return days + '天前';
+    if (days < 30) return Math.floor(days / 7) + '周前';
+    return date.toLocaleDateString('zh-CN');
+  }
+
+  /** Estimate reading time */
+  function estimateReadingTime(text) {
+    if (!text) return 1;
+    // Chinese: ~400 chars/min, English: ~200 words/min
+    const chineseChars = (text.match(/[一-鿿]/g) || []).length;
+    const words = text.split(/\s+/).length;
+    const minutes = Math.ceil((chineseChars / 400) + (words / 200));
+    return Math.max(1, Math.min(minutes, 15));
+  }
+
+  /** Check if an article is AI-related based on title/summary keywords */
+  function isAIArticle(title, summary) {
+    const text = ((title || '') + ' ' + (summary || '')).toLowerCase();
+    // Title must contain at least 1 AI keyword
+    const titleText = (title || '').toLowerCase();
+    if (AI_KEYWORDS.some(kw => titleText.includes(kw.toLowerCase()))) return true;
+    // If title has no match, summary must contain at least 2 AI keywords
+    let count = 0;
+    for (const kw of AI_KEYWORDS) {
+      if (text.includes(kw.toLowerCase())) {
+        count++;
+        if (count >= 2) return true;
+      }
+    }
+    return false;
+  }
+
+  /** Classify article by keywords */
+  function classifyArticle(title, summary) {
+    const text = ((title || '') + ' ' + (summary || '')).toLowerCase();
+
+    const researchKw = ['research', 'study', 'paper', 'model', 'training', 'dataset',
+      'neural', 'algorithm', 'benchmark', 'architecture', 'transformer', 'diffusion',
+      'llm', 'gpt', 'claude', 'gemini', 'deepmind', 'openai', 'researcher',
+      '研究', '论文', '模型', '训练', '算法', '架构', '实验', '开源', '代码', '推理',
+      '深度学习', '神经网络', '机器学习', '自然语言', '计算机视觉',
+      'rag', 'embedding', '微调', 'rlhf', 'dpo', 'sft', 'moe',
+      'token', '参数', '预训练', '涌现', '幻觉',
+      '强化学习', '注意力', 'generative', 'gan', 'cnn', 'rnn',
+      '基准', '评估', '数据集', '评测', '跑分'];
+    const productKw = ['launch', 'release', 'product', 'app', 'feature', 'update',
+      'tool', 'platform', 'announce', 'introducing', 'new', 'copilot',
+      '发布', '推出', '上线', '产品', '功能', '应用', '更新', '版本', '新品',
+      '手机', '芯片', '硬件', '机器人', '穿戴', '眼镜', '耳机',
+      'cursor', 'devin', 'windsurf', '编程助手',
+      'ai搜索', 'ai手机', 'ai pc', 'aipc',
+      'midjourney', 'sora', 'dall-e', '文生图', '文生视频',
+      '豆包', '可灵', 'kimi', '通义千问'];
+    const industryKw = ['funding', 'startup', 'company', 'billion', 'million',
+      'market', 'invest', 'acquisition', 'valuation', 'stock', 'revenue',
+      '融资', '公司', '投资', '市值', '上市', '收购', '行业', '市场', '产业',
+      '合作', '政策', '监管', '财报', '裁员', '扩张',
+      'ai芯片', 'ai算力', 'ai公司', 'ai融资', 'ai创业',
+      '英伟达', 'nvidia', '字节', '华为', '阿里', '腾讯', '百度'];
+
+    let scores = { research: 0, products: 0, industry: 0 };
+
+    researchKw.forEach(k => { if (text.includes(k)) scores.research++; });
+    productKw.forEach(k => { if (text.includes(k)) scores.products++; });
+    industryKw.forEach(k => { if (text.includes(k)) scores.industry++; });
+
+    const max = Math.max(scores.research, scores.products, scores.industry);
+    if (max === 0) return 'research';
+    if (scores.research >= scores.products && scores.research >= scores.industry) return 'research';
+    if (scores.products >= scores.research && scores.products >= scores.industry) return 'products';
+    return 'industry';
+  }
+
+  /** Get category display name */
+  function categoryLabel(cat) {
+    const map = { research: '研究进展', industry: '行业动态', products: '产品发布' };
+    return map[cat] || cat;
+  }
+
+  /** Extract image from RSS item - enhanced multi-strategy version */
+  function extractImage(item) {
+    // 1. Check thumbnail (most common)
+    if (item.thumbnail && item.thumbnail.trim()) {
+      const thumb = item.thumbnail.trim();
+      if (thumb.length > 20 && !/^data:/.test(thumb)) return thumb;
+    }
+
+    // 2. Check enclosure (media:content) - prefer image types
+    if (item.enclosure) {
+      if (item.enclosure.link && item.enclosure.link.trim()) {
+        const link = item.enclosure.link.trim();
+        if (link.length > 20) return link;
+      }
+      if (item.enclosure.type && item.enclosure.type.startsWith('image/') && item.enclosure.link) {
+        return item.enclosure.link.trim();
+      }
+    }
+
+    // 3. Search description/content for img tags with multiple patterns
+    const desc = [
+      item.description || '',
+      item.content || '',
+      item['content:encoded'] || ''
+    ].join(' ');
+
+    const patterns = [
+      /<img[^>]+src=["']([^"']+)["']/i,
+      /<img[^>]+src=([^\s>]+)/i,
+      /src=["']([^"']+\.(?:jpg|jpeg|png|webp|gif|svg))["']/i,
+      /https?:\/\/[^\s"'<>]+\.(?:jpg|jpeg|png|webp|gif)/i
+    ];
+
+    for (var pi = 0; pi < patterns.length; pi++) {
+      var match = desc.match(patterns[pi]);
+      if (match && match[1]) {
+        var url = match[1].trim();
+        // Skip tiny tracker pixels and icons
+        if (url.length < 20) continue;
+        if (/1x1|pixel|tracker|spacer|icon.*(?:16|24)x(?:16|24)/i.test(url)) continue;
+        // URL decode if needed
+        try { url = decodeURIComponent(url); } catch (e) { /* keep original */ }
+        return url;
+      }
+    }
+
+    return '';
+  }
+
+  /** Strip HTML tags */
+  function stripHtml(html) {
+    if (!html) return '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  }
+
+  /** Truncate text */
+  function truncate(text, maxLen) {
+    if (!text) return '';
+    return text.length > maxLen ? text.slice(0, maxLen) + '...' : text;
+  }
+
+  // ========== Storage ==========
+
+  function saveCache(items) {
+    try {
+      const data = {
+        version: CONFIG.cacheVersion,
+        timestamp: Date.now(),
+        items: items
+      };
+      localStorage.setItem(CONFIG.cacheKey, JSON.stringify(data));
+    } catch (e) {
+      console.warn('[Cache] Failed to save:', e.message);
+    }
+  }
+
+  function loadCache() {
+    try {
+      const raw = localStorage.getItem(CONFIG.cacheKey);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (data.version !== CONFIG.cacheVersion) return null;
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // ========== Data Fetching ==========
+
+  async function fetchFeed(feedConfig) {
+    const url = CONFIG.rss2jsonBase + '?rss_url=' + encodeURIComponent(feedConfig.url);
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      if (data.status !== 'ok') throw new Error(data.message || 'RSS parse error');
+
+      var items = (data.items || []).map(function(item) {
+        return {
+          id: hashId(item.link || item.title + Date.now()),
+          title: stripHtml(item.title || '无标题'),
+          summary: stripHtml(item.description || item.content || ''),
+          link: item.link || '#',
+          image: extractImage(item),
+          source: feedConfig.source,
+          category: classifyArticle(
+            stripHtml(item.title || ''),
+            stripHtml(item.description || item.content || '')
+          ),
+          pubDate: item.pubDate || new Date().toISOString(),
+          readingTime: estimateReadingTime(
+            stripHtml(item.description || item.content || '') +
+            stripHtml(item.title || '')
+          )
+        };
+      });
+
+      // Apply AI content filter for sources that are not AI-dedicated
+      if (feedConfig.strictFilter) {
+        items = items.filter(function(item) {
+          return isAIArticle(item.title, item.summary);
+        });
+      }
+
+      return items;
+    } catch (e) {
+      console.warn('[Fetch] Failed for', feedConfig.source, ':', e.message);
+      return [];
+    }
+  }
+
+  async function fetchAllFeeds() {
+    var allItems = [];
+
+    // Fetch feeds sequentially with delays to respect rate limits
+    for (var i = 0; i < CONFIG.rssFeeds.length; i++) {
+      var items = await fetchFeed(CONFIG.rssFeeds[i]);
+      if (items.length > 0) {
+        allItems.push.apply(allItems, items);
+      }
+      // Add delay between requests (skip last)
+      if (i < CONFIG.rssFeeds.length - 1) {
+        await new Promise(function(resolve) { setTimeout(resolve, CONFIG.fetchDelay); });
+      }
+    }
+
+    // Deduplicate by link
+    var seen = {};
+    var unique = [];
+    for (var j = 0; j < allItems.length; j++) {
+      var item = allItems[j];
+      if (!seen[item.link]) {
+        seen[item.link] = true;
+        unique.push(item);
+      }
+    }
+
+    // Sort by date descending
+    unique.sort(function(a, b) {
+      return new Date(b.pubDate) - new Date(a.pubDate);
+    });
+
+    return unique;
+  }
+
+  // ========== Rendering ==========
+
+  function renderSkeletons(count) {
+    if (count === undefined) {
+      const isMobile = window.innerWidth < 768;
+      count = isMobile ? 2 : 6;
+    }
+    let html = '';
+    for (let i = 0; i < count; i++) {
+      html += `
+        <div class="skeleton">
+          <div class="skeleton-image"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line long"></div>
+            <div class="skeleton-line medium"></div>
+          </div>
+        </div>
+      `;
+    }
+    newsGrid.innerHTML = html;
+  }
+
+  function renderEmpty() {
+    const msg = state.searchQuery
+      ? '没有找到匹配 "' + state.searchQuery + '" 的新闻'
+      : '暂无新闻，请刷新后重试';
+    const icon = state.searchQuery ? '&#x1F50D;' : '&#x1F4ED;';
+
+    newsGrid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">${icon}</div>
+        <div class="empty-state-title">${state.searchQuery ? '无搜索结果' : '暂无新闻'}</div>
+        <div class="empty-state-desc">${msg}</div>
+      </div>
+    `;
+  }
+
+  /** Get gradient style for category-based placeholder */
+  function getCategoryGradient(category) {
+    switch (category) {
+      case 'research':  return 'linear-gradient(135deg, #4c1d95, #7c3aed, #a78bfa)';
+      case 'products':  return 'linear-gradient(135deg, #064e3b, #059669, #34d399)';
+      case 'industry':  return 'linear-gradient(135deg, #1e3a5f, #2563eb, #38bdf8)';
+      default:          return 'linear-gradient(135deg, #4c1d95, #7c3aed, #a78bfa)';
+    }
+  }
+
+  /** Get placeholder icon for category */
+  function getCategoryIcon(category) {
+    switch (category) {
+      case 'research':
+        return '<circle cx="16" cy="14" r="5"/><path d="M32 38l8-10H8l8 10"/><path d="M20 24l4 4 8-10"/><circle cx="34" cy="12" r="5"/><path d="M34 12l8-3M34 12l3 8"/>';
+      case 'products':
+        return '<rect x="8" y="6" width="32" height="24" rx="3"/><path d="M16 18l6 6 10-12M24 6v36M8 24h32"/>';
+      case 'industry':
+        return '<rect x="4" y="30" width="10" height="14" rx="1"/><rect x="19" y="18" width="10" height="26" rx="1"/><rect x="34" y="8" width="10" height="36" rx="1"/><path d="M4 18l12-10 8 6 8-6 12 10"/>';
+      default:
+        return '<circle cx="16" cy="14" r="5"/><path d="M32 38l8-10H8l8 10"/><circle cx="34" cy="12" r="5"/>';
+    }
+  }
+
+  function renderNewsItems(items) {
+    if (!items || items.length === 0) {
+      renderEmpty();
+      return;
+    }
+
+    var html = '';
+    items.forEach(function(item, idx) {
+      var timeStr = timeAgo(item.pubDate);
+      var hasImage = item.image && item.image.trim();
+      var badgeClass = 'badge-' + item.category;
+      var categoryName = categoryLabel(item.category);
+      var gradient = getCategoryGradient(item.category);
+      var iconSvg = getCategoryIcon(item.category);
+
+      // Card image: show actual image or category-colored gradient placeholder
+      var imageHtml = hasImage
+        ? '<img class="card-image" src="' + item.image + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var ph=this.nextElementSibling;ph.style.display=\'flex\';">'
+        : '';
+
+      var placeholderHtml = '<div class="card-image-placeholder' + (hasImage ? ' img-loaded' : '') + '" style="background:' + gradient + '">' +
+        '<svg viewBox="0 0 48 48" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.2">' +
+        iconSvg +
+        '</svg>' +
+        '</div>';
+
+      html += '<article class="news-card" style="animation-delay:' + (idx * 0.05) + 's" data-link="' + item.link + '" data-id="' + item.id + '">' +
+        '<div class="card-image-wrap">' +
+        imageHtml +
+        placeholderHtml +
+        '<span class="card-badge ' + badgeClass + '">' + categoryName + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+        '<div class="card-source">' + item.source + '</div>' +
+        '<h3 class="card-title">' + item.title + '</h3>' +
+        '<p class="card-summary">' + item.summary + '</p>' +
+        '<div class="card-meta">' +
+        '<span class="meta-item">&#x1F552; ' + timeStr + '</span>' +
+        '<span class="meta-item">&#x1F4D6; ' + item.readingTime + ' 分钟阅读</span>' +
+        '</div>' +
+        '</div>' +
+        '</article>';
+    });
+
+    newsGrid.innerHTML = html;
+
+    // Attach click handlers
+    newsGrid.querySelectorAll('.news-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        var link = card.dataset.link;
+        if (link && link !== '#') {
+          window.open(link, '_blank', 'noopener');
+        }
+      });
+    });
+  }
+
+  function updateCounts() {
+    const all = state.allItems;
+    $('#countAll').textContent = all.length;
+    $('#countResearch').textContent = all.filter(i => i.category === 'research').length;
+    $('#countIndustry').textContent = all.filter(i => i.category === 'industry').length;
+    $('#countProducts').textContent = all.filter(i => i.category === 'products').length;
+  }
+
+  function applyFilters() {
+    let items = state.allItems;
+
+    // Category filter
+    if (state.activeCategory !== 'all') {
+      items = items.filter(i => i.category === state.activeCategory);
+    }
+
+    // Search filter
+    if (state.searchQuery.trim()) {
+      const q = state.searchQuery.trim().toLowerCase();
+      items = items.filter(i =>
+        (i.title && i.title.toLowerCase().includes(q)) ||
+        (i.summary && i.summary.toLowerCase().includes(q)) ||
+        (i.source && i.source.toLowerCase().includes(q))
+      );
+    }
+
+    state.filteredItems = items;
+    renderNewsItems(items);
+    updateStats();
+  }
+
+  function updateStats() {
+    const total = state.allItems.length;
+    const shown = state.filteredItems.length;
+    if (total === 0) {
+      statsInfo.textContent = '正在获取最新资讯...';
+    } else if (shown === total) {
+      statsInfo.textContent = '共 ' + total + ' 篇 AI 新闻';
+    } else {
+      statsInfo.textContent = '显示 ' + shown + ' / ' + total + ' 篇新闻';
+    }
+  }
+
+  function setStatus(mode, text) {
+    statusDot.className = 'status-dot ' + mode;
+    statusText.textContent = text;
+  }
+
+  function showError(msg) {
+    errorBanner.textContent = msg;
+    errorBanner.classList.add('visible');
+    setTimeout(() => errorBanner.classList.remove('visible'), 5000);
+  }
+
+  // ========== Main Data Flow ==========
+
+  async function loadDataJson() {
+    try {
+      const resp = await fetch('data.json');
+      if (resp.ok) {
+        const data = await resp.json();
+        // New format: { updateTime, news: [...] }
+        if (data.news && Array.isArray(data.news) && data.news.length > 0) {
+          return { items: data.news, updateTime: data.updateTime || '' };
+        }
+        // Old format: { items: [...] }
+        if (data.items && Array.isArray(data.items) && data.items.length > 0) {
+          return { items: data.items, updateTime: data.updated || '' };
+        }
+      }
+    } catch (e) {
+      console.warn('[DataJSON] Failed to load:', e.message);
+    }
+    return null;
+  }
+
+  async function refreshNews(showSkeletons) {
+    const now = Date.now();
+
+    // Cooldown check for manual refresh
+    if (!showSkeletons && (now - state.lastRefresh < CONFIG.refreshCooldown)) {
+      return;
+    }
+
+    if (state.isLoading) return;
+    state.isLoading = true;
+    state.lastRefresh = now;
+
+    if (showSkeletons !== false) {
+      renderSkeletons();
+    }
+
+    setStatus('loading', '更新中...');
+    refreshBtn.classList.add('spinning');
+
+    let items = [];
+    let fetchError = false;
+
+    try {
+      items = await fetchAllFeeds();
+      if (items.length === 0) throw new Error('No items fetched');
+    } catch (e) {
+      console.warn('[Fetch] All feeds failed, trying fallback...');
+      fetchError = true;
+      // Try data.json first as fallback
+      const dataJson = await loadDataJson();
+      if (dataJson && dataJson.items.length > 0) {
+        items = dataJson.items;
+        setStatus('error', '使用离线数据');
+        showError('无法获取最新新闻，显示离线数据');
+      } else {
+        const cached = loadCache();
+        if (cached && cached.items.length > 0) {
+          items = cached.items;
+          setStatus('error', '使用缓存数据');
+          showError('无法获取最新新闻，显示缓存数据');
+        }
+      }
+    }
+
+    if (items.length > 0 && !fetchError) {
+      saveCache(items);
+      setStatus('success', '已更新');
+    }
+
+    state.allItems = items;
+    updateCounts();
+    applyFilters();
+
+    refreshBtn.classList.remove('spinning');
+
+    setTimeout(() => {
+      if (state.isOnline) {
+        setStatus('success', '在线');
+      }
+    }, 3000);
+
+    state.isLoading = false;
+  }
+
+  // ========== Event Handlers ==========
+
+  // Search
+  let searchDebounce;
+  searchInput.addEventListener('input', () => {
+    state.searchQuery = searchInput.value;
+    searchClear.classList.toggle('visible', state.searchQuery.length > 0);
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(applyFilters, 250);
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    state.searchQuery = '';
+    searchClear.classList.remove('visible');
+    applyFilters();
+    searchInput.focus();
+  });
+
+  // Category tabs
+  categoryTabs.addEventListener('click', (e) => {
+    const tab = e.target.closest('.cat-tab');
+    if (!tab) return;
+    state.activeCategory = tab.dataset.category;
+    $$('.cat-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    applyFilters();
+  });
+
+  // Refresh button
+  refreshBtn.addEventListener('click', () => {
+    refreshNews(true);
+  });
+
+  // Keyboard shortcut: Ctrl+R or F5 for refresh
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'r') {
+      e.preventDefault();
+      refreshNews(true);
+    }
+  });
+
+  // Online/Offline
+  window.addEventListener('online', () => {
+    state.isOnline = true;
+    offlineBanner.classList.remove('visible');
+    setStatus('success', '在线');
+    refreshNews(false);
+  });
+
+  window.addEventListener('offline', () => {
+    state.isOnline = false;
+    offlineBanner.classList.add('visible');
+    setStatus('error', '离线');
+  });
+
+  // Initial offline state
+  if (!state.isOnline) {
+    offlineBanner.classList.add('visible');
+    setStatus('error', '离线');
+  }
+
+  // Pull to Refresh (mobile)
+  let pullStartY = 0;
+  let pullDistance = 0;
+  let pullActive = false;
+
+  document.addEventListener('touchstart', (e) => {
+    if (window.scrollY === 0) {
+      pullStartY = e.touches[0].clientY;
+      pullActive = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!pullActive || state.isLoading) return;
+    pullDistance = e.touches[0].clientY - pullStartY;
+    if (pullDistance > 40) {
+      pullIndicator.classList.add('pulling');
+      pullText.textContent = '释放刷新';
+    }
+    if (pullDistance > 100) {
+      pullText.textContent = '松手即可刷新';
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', () => {
+    if (!pullActive) return;
+    if (pullDistance > 80 && !state.isLoading) {
+      pullIndicator.classList.add('refreshing');
+      pullText.textContent = '刷新中...';
+      refreshNews(true).then(() => {
+        pullIndicator.classList.remove('pulling', 'refreshing');
+        pullText.textContent = '下拉刷新';
+      });
+    } else {
+      pullIndicator.classList.remove('pulling', 'refreshing');
+      pullText.textContent = '下拉刷新';
+    }
+    pullActive = false;
+    pullDistance = 0;
+  });
+
+  // ========== PWA Install ==========
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    state.deferredPrompt = e;
+    // Show install banner after a delay if not dismissed before
+    const dismissed = localStorage.getItem('ai_news_install_dismissed');
+    if (!dismissed) {
+      setTimeout(() => {
+        installBanner.classList.add('visible');
+      }, 3000);
+    }
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (state.deferredPrompt) {
+      state.deferredPrompt.prompt();
+      const result = await state.deferredPrompt.userChoice;
+      console.log('[PWA] Install:', result.outcome);
+      state.deferredPrompt = null;
+    }
+    installBanner.classList.remove('visible');
+  });
+
+  installDismiss.addEventListener('click', () => {
+    installBanner.classList.remove('visible');
+    localStorage.setItem('ai_news_install_dismissed', '1');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    console.log('[PWA] App installed');
+    installBanner.classList.remove('visible');
+  });
+
+  // ========== Service Worker ==========
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('[SW] Registered:', reg.scope))
+        .catch(err => console.warn('[SW] Registration failed:', err));
+    });
+  }
+
+  // ========== Periodic Refresh ==========
+  // Refresh every hour
+  setInterval(() => {
+    if (state.isOnline && !state.isLoading) {
+      refreshNews(false);
+    }
+  }, CONFIG.cacheMaxAge);
+
+  // Refresh when page becomes visible after being hidden
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && state.isOnline) {
+      const cache = loadCache();
+      if (!cache || (Date.now() - cache.timestamp > CONFIG.cacheMaxAge)) {
+        refreshNews(false);
+      }
+    }
+  });
+
+  // ========== Init ==========
+  async function init() {
+    setStatus('loading', '加载中...');
+    renderSkeletons();
+
+    // 1. Try data.json first (instant, pre-generated by GitHub Actions)
+    const dataJson = await loadDataJson();
+    if (dataJson && dataJson.items.length > 0) {
+      state.allItems = dataJson.items;
+      updateCounts();
+      applyFilters();
+      if (state.isOnline) {
+        setStatus('success', '在线');
+      } else {
+        setStatus('error', '离线');
+      }
+      if (dataJson.updateTime) {
+        statsInfo.textContent = '共 ' + dataJson.items.length + ' 篇新闻 (更新于 ' + dataJson.updateTime + ')';
+      } else {
+        statsInfo.textContent = '共 ' + dataJson.items.length + ' 篇 AI 新闻';
+      }
+      // Refresh in background for fresher content
+      refreshNews(false);
+      return;
+    }
+
+    // 2. Try localStorage cache
+    const cached = loadCache();
+    if (cached && cached.items.length > 0) {
+      state.allItems = cached.items;
+      updateCounts();
+      applyFilters();
+      setStatus('success', '在线');
+
+      const age = Date.now() - cached.timestamp;
+      statsInfo.textContent = '共 ' + cached.items.length + ' 篇新闻 (缓存于 ' +
+        new Date(cached.timestamp).toLocaleTimeString('zh-CN') + ')';
+
+      // Refresh in background if cache is old
+      if (age > CONFIG.cacheMaxAge || cached.items.length < 5) {
+        refreshNews(false);
+      }
+      return;
+    }
+
+    // 3. No data, fetch live
+    await refreshNews(true);
+  }
+
+  init();
+
+})();
+</script>
+</body>
+</html>

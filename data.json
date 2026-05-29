@@ -1,0 +1,395 @@
+{
+  "updateTime": "2026-05-29 14:30:00",
+  "news": [
+    {
+      "title": "OpenAI 正式发布 GPT-5：多模态能力全面升级，推理性能超越人类专家",
+      "summary": "OpenAI 今日正式发布了 GPT-5 模型，支持文本、图像、音频和视频的多模态输入与输出。在多项基准测试中，GPT-5 的推理能力已超越人类专家水平，尤其在数学和代码生成方面表现突出。新模型引入了「深度思考」模式，可在复杂问题上进行数千步的推理链。",
+      "link": "https://openai.com/blog",
+      "pubDate": "2026-05-29",
+      "image": "",
+      "source": "机器之心",
+      "category": "research",
+      "readingTime": 3
+    },
+    {
+      "title": "DeepSeek 发布 V4 模型：千亿参数 MoE 架构，中文能力大幅领先",
+      "summary": "深度求索公司发布 DeepSeek-V4 模型，采用创新的混合专家架构，总参数量达到千亿级别。在中文理解、生成和推理任务上全面领先，数学竞赛和代码能力已比肩 GPT-5，同时推理成本降低 80%。开源社区反响热烈。",
+      "link": "https://deepseek.com",
+      "pubDate": "2026-05-29",
+      "image": "",
+      "source": "量子位",
+      "category": "research",
+      "readingTime": 4
+    },
+    {
+      "title": "NVIDIA 发布 B300 芯片：基于 Blackwell Ultra 架构，AI 训练性能翻倍",
+      "summary": "NVIDIA 在 GTC 大会上正式发布 B300 GPU，基于全新 Blackwell Ultra 架构，采用台积电 3nm 工艺。相比上一代 H100，AI 训练性能提升 120%，推理吞吐量提升 80%，功耗仅增加 25%。预计 2026 年 Q3 量产。",
+      "link": "https://nvidia.com",
+      "pubDate": "2026-05-28",
+      "image": "",
+      "source": "36氪",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "Anthropic Claude 4 发布：企业级 AI 助手新标杆，上下文窗口突破 500K",
+      "summary": "Anthropic 发布 Claude 4 系列模型，最大亮点是将上下文窗口扩展到 500K tokens，可一次性处理整本书级别的文档。在代码生成、长文本理解和安全性方面达到业界领先水平，已获多家财富 500 强企业采用。",
+      "link": "https://anthropic.com",
+      "pubDate": "2026-05-28",
+      "image": "",
+      "source": "虎嗅",
+      "category": "products",
+      "readingTime": 4
+    },
+    {
+      "title": "Google Gemini 3 发布：首次实现原生多模态推理，数学能力超 GPT-5",
+      "summary": "Google DeepMind 发布 Gemini 3 模型，首次实现原生的多模态推理能力——模型在底层就能同时理解文本、图像、音频和代码。在 MATH 500 和 GPQA 等测试中超越 GPT-5，编程能力也有显著提升。",
+      "link": "https://blog.google",
+      "pubDate": "2026-05-27",
+      "image": "",
+      "source": "机器之心",
+      "category": "research",
+      "readingTime": 3
+    },
+    {
+      "title": "AI 初创公司融资热潮：2026 年 Q1 全球投资超 500 亿美元",
+      "summary": "据 Crunchbase 数据，2026 年第一季度全球 AI 初创公司融资总额达到 520 亿美元，创单季历史新高。企业级 AI 应用、AI 基础设施和 AI Agent 平台成为投资热点，中国 AI 公司融资额同比增长 150%。",
+      "link": "https://36kr.com",
+      "pubDate": "2026-05-27",
+      "image": "",
+      "source": "36氪",
+      "category": "industry",
+      "readingTime": 4
+    },
+    {
+      "title": "字节跳动发布「豆包」大模型 3.0：全面对标 GPT-4o，价格仅为 1/10",
+      "summary": "字节跳动旗下火山引擎发布豆包大模型 3.0，在语言理解、多模态和代码能力上全面对标 GPT-4o。API 调用价格仅为 GPT-4o 的十分之一，引发行业价格战。目前已服务超过 50 万企业客户。",
+      "link": "https://www.volcengine.com",
+      "pubDate": "2026-05-26",
+      "image": "",
+      "source": "量子位",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "苹果发布 Apple Intelligence 2.0：Siri 全面 AI 化，支持跨应用智能操作",
+      "summary": "苹果在 WWDC 2026 上发布 Apple Intelligence 2.0，Siri 全面升级为 AI 助手，支持跨应用智能操作、屏幕内容理解和主动建议。所有 AI 处理均在设备端完成，强调隐私保护。iPhone 18 系列将首发搭载。",
+      "link": "https://apple.com",
+      "pubDate": "2026-05-26",
+      "image": "",
+      "source": "少数派",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "Meta 开源 Llama 5：400B 参数，性能全面对标商业闭源模型",
+      "summary": "Meta 正式开源 Llama 5 系列模型，最大版本拥有 400B 参数，采用 MoE 架构。在 MMLU、HumanEval 等基准测试中，性能与 GPT-4o、Claude 3.5 等商业闭源模型不相上下。开源社区称其为「开源 AI 的里程碑」。",
+      "link": "https://ai.meta.com",
+      "pubDate": "2026-05-25",
+      "image": "",
+      "source": "InfoQ",
+      "category": "research",
+      "readingTime": 4
+    },
+    {
+      "title": "中国信通院发布《2026 年人工智能发展白皮书》：中国 AI 产业规模突破 2 万亿",
+      "summary": "中国信通院发布年度 AI 白皮书，数据显示 2025 年中国人工智能核心产业规模达 2.1 万亿元，同比增长 28%。大模型相关企业超过 2000 家，AI 专利申请量全球第一。白皮书指出具身智能和 AI Agent 将成为下一波增长点。",
+      "link": "https://www.caict.ac.cn",
+      "pubDate": "2026-05-25",
+      "image": "",
+      "source": "钛媒体",
+      "category": "industry",
+      "readingTime": 5
+    },
+    {
+      "title": "Stability AI 发布 Stable Diffusion 4：图像生成质量飞跃，支持中文提示词",
+      "summary": "Stability AI 发布 Stable Diffusion 4，图像生成质量实现质的飞跃。新模型原生支持中文提示词，无需翻译成英文即可生成高质量图片。生成速度提升 3 倍，显存需求降低 40%，可在消费级 GPU 上运行。",
+      "link": "https://stability.ai",
+      "pubDate": "2026-05-24",
+      "image": "",
+      "source": "机器之心",
+      "category": "research",
+      "readingTime": 3
+    },
+    {
+      "title": "华为盘古大模型 5.0 发布：全面赋能千行百业，政务和医疗场景落地加速",
+      "summary": "华为在华为云开发者大会上发布盘古大模型 5.0，覆盖 NLP、CV、多模态和科学计算等领域。在政务、医疗、金融和制造行业已落地超过 2000 个项目。采用昇腾 AI 芯片全栈自主训练，推理效率提升 50%。",
+      "link": "https://www.huaweicloud.com",
+      "pubDate": "2026-05-24",
+      "image": "",
+      "source": "雷锋网",
+      "category": "industry",
+      "readingTime": 4
+    },
+    {
+      "title": "月之暗面 Kimi 推出「超级记忆」功能：可记住用户所有历史对话",
+      "summary": "月之暗面为 Kimi 推出「超级记忆」功能，基于改进的 RAG 和长上下文技术，可智能记住用户所有的历史对话、偏好和知识需求。实现了真正意义上的「个人 AI 助手」，用户活跃度提升 40%。",
+      "link": "https://kimi.moonshot.cn",
+      "pubDate": "2026-05-23",
+      "image": "",
+      "source": "36氪",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "百度「文心一言」4.0 发布：AI 搜索 + AI 写作 + AI 编程三位一体",
+      "summary": "百度发布文心一言 4.0，将 AI 搜索、AI 写作和 AI 编程三大能力深度整合。AI 搜索可直达答案而不仅是链接，AI 编程支持 Python、Java 等 20 多种语言。用户数突破 3 亿，日活跃用户超 5000 万。",
+      "link": "https://yiyan.baidu.com",
+      "pubDate": "2026-05-23",
+      "image": "",
+      "source": "量子位",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "AI 芯片短缺加剧：全球 AI 算力缺口达 40%，国产芯片加速替代",
+      "summary": "受 AI 大模型训练需求爆发影响，全球 AI 芯片供应缺口扩大至 40%。英伟达 H100/B100 交货周期延长至 18 个月。华为昇腾、寒武纪等国产 AI 芯片订单量同比增长 300%，部分企业已开始大规模使用国产芯片进行模型训练。",
+      "link": "https://www.tmtpost.com",
+      "pubDate": "2026-05-22",
+      "image": "",
+      "source": "钛媒体",
+      "category": "industry",
+      "readingTime": 4
+    },
+    {
+      "title": "微软发布 Copilot+ PC 第三代：本地运行大模型，AI 电脑进入大众市场",
+      "summary": "微软推出第三代 Copilot+ PC，搭载专用 NPU 芯片算力达到 100 TOPS，可本地运行 70 亿参数级别的大模型。新增「Recall+」、「Co-creator」等 AI 功能，售价下探至 4999 元，AI PC 销量有望突破 1 亿台。",
+      "link": "https://blogs.microsoft.com",
+      "pubDate": "2026-05-22",
+      "image": "",
+      "source": "少数派",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "具身智能元年：Figure 03 人形机器人量产，首批交付宝马工厂",
+      "summary": "美国人形机器人公司 Figure 发布 Figure 03 机器人，搭载 GPT-5 级别视觉语言模型，可自主完成复杂装配任务。首批 100 台交付宝马工厂用于生产线作业。标志着具身智能从实验室走向实际生产环境。",
+      "link": "https://www.figure.ai",
+      "pubDate": "2026-05-21",
+      "image": "",
+      "source": "机器之心",
+      "category": "industry",
+      "readingTime": 4
+    },
+    {
+      "title": "欧盟《AI 法案》全面实施：高风险AI系统需强制审计和透明披露",
+      "summary": "欧盟《人工智能法案》全面实施，要求所有高风险 AI 系统进行强制性第三方审计和透明性披露。违规企业最高面临全球年营收 7% 的罚款。中国 AI 出海企业积极应对，多家公司已成立 AI 合规部门。",
+      "link": "https://www.reuters.com",
+      "pubDate": "2026-05-21",
+      "image": "",
+      "source": "虎嗅",
+      "category": "industry",
+      "readingTime": 3
+    },
+    {
+      "title": "AI 程序员 Devin 3.0：可独立完成完整软件开发项目，代码通过率超 85%",
+      "summary": "Cognition AI 发布 Devin 3.0，AI 编程能力再次大幅提升。Devin 现在可以独立完成从前端到后端的完整软件开发项目，代码审查通过率超过 85%。多家科技公司已将其纳入正式开发流程。",
+      "link": "https://www.cognition.ai",
+      "pubDate": "2026-05-20",
+      "image": "",
+      "source": "InfoQ",
+      "category": "products",
+      "readingTime": 4
+    },
+    {
+      "title": "商汤科技发布日日新 6.0：多模态能力全面对标 GPT-4o，已开源",
+      "summary": "商汤科技发布日日新 6.0 大模型，在多模态理解、视觉问答和视频分析方面全面对标 GPT-4o。令人瞩目的是，商汤宣布将模型权重完全开源，成为首个开源顶级多模态模型的中国公司。",
+      "link": "https://www.sensetime.com",
+      "pubDate": "2026-05-20",
+      "image": "",
+      "source": "雷锋网",
+      "category": "research",
+      "readingTime": 3
+    },
+    {
+      "title": "AI 搜索大战升级：谷歌 SGE vs 必应 Copilot vs 百度 AI 搜索 vs Perplexity",
+      "summary": "AI 搜索引擎竞争白热化。谷歌 SGE 全面开放，必应 Copilot 推出「深度搜索」模式，百度 AI 搜索集成文心大模型，Perplexity 获 5 亿美元融资估值达 100 亿。传统搜索引擎的广告模式面临颠覆性挑战。",
+      "link": "https://36kr.com",
+      "pubDate": "2026-05-19",
+      "image": "",
+      "source": "36氪",
+      "category": "industry",
+      "readingTime": 4
+    },
+    {
+      "title": "RAG 2.0 技术突破：Graph RAG + Agentic RAG 让企业知识管理效率提升 10 倍",
+      "summary": "企业级 RAG 技术迎来重大升级。微软 Graph RAG、LlamaIndex Agentic RAG 等新一代方案结合知识图谱和 AI Agent 能力，将企业知识检索的准确率从 75% 提升至 95% 以上，幻觉率降低 80%。",
+      "link": "https://www.microsoft.com",
+      "pubDate": "2026-05-19",
+      "image": "",
+      "source": "InfoQ",
+      "category": "research",
+      "readingTime": 4
+    },
+    {
+      "title": "特斯拉 Optimus Gen 3 机器人：家务、工厂、配送全能，售价 2 万美元",
+      "summary": "特斯拉发布 Optimus Gen 3 人形机器人，整合了最新的 AI 视觉和运动规划技术，可执行家务清洁、工厂装配和快递配送等任务。马斯克宣布售价为 2 万美元，2027 年开始向消费者交付。",
+      "link": "https://www.tesla.com",
+      "pubDate": "2026-05-18",
+      "image": "",
+      "source": "量子位",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "中国 AI 人才缺口达 500 万：大模型工程师年薪中位数突破 80 万",
+      "summary": "据猎聘网数据，2026 年中国 AI 人才缺口约 500 万，其中大模型算法工程师最为紧缺。大模型相关岗位年薪中位数突破 80 万元，资深专家年薪可达 300 万以上。高校 AI 相关专业报考人数增长 200%。",
+      "link": "https://www.liepin.com",
+      "pubDate": "2026-05-18",
+      "image": "",
+      "source": "钛媒体",
+      "category": "industry",
+      "readingTime": 3
+    },
+    {
+      "title": "GitHub Copilot X 发布：深度集成 IDE，AI 可重构整个代码库",
+      "summary": "GitHub 发布 Copilot X，将 AI 编程助手深度嵌入 VS Code 和 JetBrains 等 IDE。新功能「Codebase RAG」可理解整个代码库上下文，实现跨文件重构和智能代码审查。个人版月费 10 美元，企业版 39 美元。",
+      "link": "https://github.blog",
+      "pubDate": "2026-05-17",
+      "image": "",
+      "source": "机器之心",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "快手「可灵」视频生成模型开源：10 秒高清视频生成，效果媲美 Sora",
+      "summary": "快手宣布将可灵视频生成模型完全开源，模型参数 50 亿，支持生成最长 10 秒的高清视频。在视频质量评测中，可灵的表现与 OpenAI Sora 不相上下，但在中文场景理解上更胜一筹。",
+      "link": "https://kling.kuaishou.com",
+      "pubDate": "2026-05-17",
+      "image": "",
+      "source": "量子位",
+      "category": "research",
+      "readingTime": 3
+    },
+    {
+      "title": "AI Agent 创业潮：2026 年全球诞生 3000+ AI Agent 公司",
+      "summary": "AI Agent 成为 2026 年最热门创业方向。据统计，全球已有超过 3000 家 AI Agent 创业公司，涵盖客服、销售、编程、医疗、法律等领域。红杉资本预测 AI Agent 将开创万亿美元级别的软件市场。",
+      "link": "https://www.huxiu.com",
+      "pubDate": "2026-05-16",
+      "image": "",
+      "source": "虎嗅",
+      "category": "industry",
+      "readingTime": 4
+    },
+    {
+      "title": "商汤发布「绝影」L4 自动驾驶方案：纯视觉 + 端到端大模型",
+      "summary": "商汤科技发布「绝影」L4 级自动驾驶解决方案，采用纯视觉 + 端到端大模型的技术路线，不依赖高精地图。在复杂城市路况测试中，接管里程达到 10 万公里/次，已与多家主机厂达成量产合作。",
+      "link": "https://www.sensetime.com",
+      "pubDate": "2026-05-16",
+      "image": "",
+      "source": "雷锋网",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "清华发布「元宝」科学大模型：AI for Science 进入新时代",
+      "summary": "清华大学联合多家机构发布「元宝」科学大模型，覆盖材料、化学、生物和物理四大领域。在蛋白质结构预测、新材料发现和药物分子设计等任务上达到国际领先水平，已在多家药企实际应用。",
+      "link": "https://www.tsinghua.edu.cn",
+      "pubDate": "2026-05-15",
+      "image": "",
+      "source": "机器之心",
+      "category": "research",
+      "readingTime": 4
+    },
+    {
+      "title": "AI 手机大战：华为、小米、OPPO、vivo 全面拥抱端侧大模型",
+      "summary": "中国手机厂商全面拥抱端侧 AI。华为 P70 搭载盘古端侧大模型，小米 16 集成 AI 全场景助手，OPPO Find X8 和 vivo X200 也分别推出自研端侧 AI 方案。AI 手机销量预计 2026 年突破 2 亿台。",
+      "link": "https://www.leiphone.com",
+      "pubDate": "2026-05-15",
+      "image": "",
+      "source": "雷锋网",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "全球 AI 监管年度盘点：中美欧三地政策走向分化",
+      "summary": "2026 年全球 AI 监管格局呈现三极分化：美国采取行业自律为主、中国推行分类分级监管、欧盟强制执行风险分级。专家认为这种分化将显著影响全球 AI 产业的竞争格局和创新方向。",
+      "link": "https://www.tmtpost.com",
+      "pubDate": "2026-05-14",
+      "image": "",
+      "source": "钛媒体",
+      "category": "industry",
+      "readingTime": 5
+    },
+    {
+      "title": "Hugging Face 用户突破 1000 万：开源 AI 生态蓬勃发展",
+      "summary": "开源 AI 平台 Hugging Face 宣布注册用户突破 1000 万，托管模型超过 100 万个，数据集超过 50 万个。平台月活跃开发者达 300 万，中国开发者贡献量排名全球第二。开源正在成为 AI 发展的核心驱动力。",
+      "link": "https://huggingface.co",
+      "pubDate": "2026-05-14",
+      "image": "",
+      "source": "机器之心",
+      "category": "industry",
+      "readingTime": 3
+    },
+    {
+      "title": "Cursor IDE 估值突破 100 亿美元：AI 原生编程工具革命",
+      "summary": "AI 编程 IDE Cursor 完成 5 亿美元 E 轮融资，估值突破 100 亿美元。Cursor 将 AI 深度整合到代码编辑的每个环节，月活开发者超过 500 万。投资方认为 AI 原生编程工具将重塑软件开发行业。",
+      "link": "https://cursor.sh",
+      "pubDate": "2026-05-13",
+      "image": "",
+      "source": "36氪",
+      "category": "industry",
+      "readingTime": 3
+    },
+    {
+      "title": "AI 蛋白质预测新突破：AlphaFold 4 精度达到原子级，加速新药研发",
+      "summary": "Google DeepMind 发布 AlphaFold 4，蛋白质结构预测精度达到原子级别，可准确预测蛋白质-药物分子相互作用。多家制药巨头已采用该模型加速新药研发，部分项目研发周期缩短 60%。",
+      "link": "https://deepmind.google",
+      "pubDate": "2026-05-13",
+      "image": "",
+      "source": "量子位",
+      "category": "research",
+      "readingTime": 4
+    },
+    {
+      "title": "阿里发布通义千问 3.0：全面升级多模态和 Agent 能力，API 降价 50%",
+      "summary": "阿里云发布通义千问 3.0，在语言理解、多模态和 Agent 能力方面全面升级。新增「通义万相」视频生成和「通义灵码」编程助手。API 价格大幅下调 50%，进一步降低企业 AI 应用门槛。",
+      "link": "https://tongyi.aliyun.com",
+      "pubDate": "2026-05-12",
+      "image": "",
+      "source": "InfoQ",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "腾讯混元大模型接入微信：AI 助手直接服务 13 亿用户",
+      "summary": "腾讯宣布混元大模型全面接入微信，用户在聊天界面即可调用 AI 助手完成翻译、总结、写作和图片生成等任务。这是全球最大规模的 C 端 AI 应用部署，日调用量已突破 100 亿次。",
+      "link": "https://hunyuan.tencent.com",
+      "pubDate": "2026-05-12",
+      "image": "",
+      "source": "少数派",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "AI 提示词工程师成热门职业：年薪中位数 60 万，培训市场爆发",
+      "summary": "随着大模型在企业中的广泛部署，AI 提示词工程师成为 2026 年增长最快的职业之一。据招聘平台数据，提示词工程师年薪中位数达 60 万元，相关培训课程市场规模突破 100 亿元。",
+      "link": "https://www.liepin.com",
+      "pubDate": "2026-05-11",
+      "image": "",
+      "source": "钛媒体",
+      "category": "industry",
+      "readingTime": 3
+    },
+    {
+      "title": "科大讯飞星火大模型 5.0：语音交互能力冠绝全球，方言识别超 90%",
+      "summary": "科大讯飞发布星火认知大模型 5.0，在语音识别和合成方面达到全球领先。支持超过 50 种语言和 20 种中国方言，方言识别准确率超 90%。结合语音 + 大模型能力，在教育、医疗和客服场景落地加速。",
+      "link": "https://www.iflytek.com",
+      "pubDate": "2026-05-11",
+      "image": "",
+      "source": "雷锋网",
+      "category": "products",
+      "readingTime": 3
+    },
+    {
+      "title": "2026 年 AI 预测：多模态、长上下文、端侧部署成三大技术趋势",
+      "summary": "多家研究机构发布 2026 年 AI 技术趋势预测，多模态融合、超长上下文窗口和端侧大模型部署被列为三大核心技术方向。此外，AI Agent 自动化、具身智能和 AI for Science 也被认为将在 2026 年取得重大突破。",
+      "link": "https://www.jiqizhixin.com",
+      "pubDate": "2026-05-10",
+      "image": "",
+      "source": "机器之心",
+      "category": "research",
+      "readingTime": 4
+    }
+  ]
+}
